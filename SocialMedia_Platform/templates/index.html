@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Social Media Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>📱 Welcome {{ user }}! <a href="/logout" style="font-size:14px">Logout</a></h1>
+    
+    <form action="/post" method="post">
+        <input type="text" name="content" placeholder="What's on your mind?" required>
+        <button type="submit">Post</button>
+    </form>
+
+    <h2>Feed</h2>
+    {% for post in posts %}
+        <div class="post">
+            <b>{{ post.user }}</b>
+            <p>{{ post.content }}</p>
+            <a href="/like/{{ post.id }}">❤️ Like {{ post.likes }}</a>
+            
+            <form action="/comment/{{ post.id }}" method="post">
+                <input type="text" name="comment" placeholder="Add comment">
+                <button>Comment</button>
+            </form>
+            
+            {% for c in post.comments %}
+                <p style="margin-left:20px">💬 {{ c }}</p>
+            {% endfor %}
+        </div>
+    {% endfor %}
+</body>
+</html>

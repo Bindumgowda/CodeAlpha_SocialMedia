@@ -1,0 +1,15 @@
+body {
+    font-family: Arial;
+    max-width: 600px;
+    margin: 50px auto;
+    background: #f0f2f5;
+}
+h1 { color: #1877f2; }
+.post {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+input { width: 70%; padding: 10px; }
+button { padding: 10px 20px; background: #1877f2; color: white; border: none; }
